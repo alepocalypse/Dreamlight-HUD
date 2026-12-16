@@ -13,7 +13,7 @@ EVENT_DUTIES = {
     2110100137: ('Christmas', 'Ho! Ho! Ho!', 'Distribute Gifts to Villagers!', [(10, 'Pile of Gifts')]),
     2110100138: ('Christmas', 'Do You Wanna Craft a Snowman?', 'Decorate using a snowman.', [(1, 'Festive Candy Ears with Bow')]),
     2110100139: ('Christmas', 'Cookie Taste Test', 'Eat 3 Different Cookies.', [(3, 'Festive Candy Ears')]),
-    2110100140: ('Christmas', 'Even Fish Are Festive!', 'Decorate using a snowman.', [(5, 'Santa Hat')]),
+    2110100140: ('Christmas', 'Even Fish Are Festive!', 'Catch all 5 different festive fish.', [(5, 'Santa Hat')]),
     2110100141: ('Christmas', 'A Home for the Holidays', 'Decorate with any 5 holiday furniture in your home.', [(5, 'Winter Carpet')]),
     2110100143: ('Spring', "That's Not Where Eggs Come From!", 'Harvest V-EGG-etables.', [(10, 'Spring Chocolate'), (30, 'Blue Spring Rabbit'), (60, 'Pink Spring Rabbit'), (100, 'Yellow Spring Rabbit')]),
     2110100144: ('Spring', 'Spring Taste Test', 'Eat 3 different Spring Egg-based meals.', [(3, 'Spring Tableware')]),
@@ -55,4 +55,9 @@ EVENT_DUTIES = {
     2110100410: ('Mini', 'Play Pooh Sticks Daily!', 'Play Pooh Sticks with other Villagers for days in the Honeyglow Woods!', [(1, 'Woodland Bird Feeder'), (3, 'Sunflower Hopscotch'), (7, 'Woodland Hummock'), (14, 'Woodland Cozy Bathtub')]),
     2110100411: ('Halloween', "Sweet 'n' Scary", 'Perform X Trick or Treat actions on lit lanterns.', [(1, 'Halloween Town Fence Recipe'), (2, 'Halloween Town Small Fence Recipe'), (3, 'Halloween Town Fence Corner Recipe')]),
     2110100452: ('Halloween', 'Scarily Sweet', 'Perform X Trick or Treat actions on lit lanterns part 2.', [(5, 'Halloween Town Gravestone Recipe'), (10, 'Halloween Town Graveyard Statue Recipe'), (20, 'Halloween Town Mausoleum Recipe')]),
+    2110100453: ('Christmas', 'Happy Holidays!', 'Complete Festive Daily Quests.', [(1, 'Christmas Town Toy Chute Recipe'), (2, 'Christmas Town Conveyer Recipe'), (3, 'Christmas Town Conveyer Platform Recipe')]),
+    2110100459: ('Expansion', 'Salvage Treasure Daily', 'Use your ship in the waters of the Keepsake Sea to salvage treasures daily!', [(1, 'Winged Ears'), (3, 'Falling Wing Ears'), (7, 'Amphibian Ears'), (10, 'Elegant Fan'), (14, 'Petal')]),
+    2110100460: ('Expansion', 'Add Decorations to the Doubloon Depths', 'Go underwater in Shipwreck Shores to add decorations!', [(10, 'Fan Coral Ears')]),
+    2110100461: ('Expansion', 'Add Decorations to the Dessert Depths', 'Go underwater in Candy Cove to add decorations!', [(10, 'Axolotl Ears')]),
+    2110100462: ('Expansion', 'Add Decorations to the Coral Depths', 'Go underwater in the Kingdom of Oublié to add decorations!', [(10, 'Axolotl')]),
 }

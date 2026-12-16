@@ -80,3 +80,11 @@ makes no requests to the wiki when the page loads. Files are the unmodified wiki
 10000186.png  https://dreamlightvalleywiki.com/images/2/21/Phil.png  (352x352, File:Phil.png)
 10000187.png  https://dreamlightvalleywiki.com/images/7/76/Hercules.png  (352x352, File:Hercules.png)
 10000212.png  https://dreamlightvalleywiki.com/images/b/b3/Oogie_Boogie.png  (352x352, File:Oogie_Boogie.png)
+
+Additional wiki originals downloaded 2026-12-16 under the same terms.
+10000001.png  https://dreamlightvalleywiki.com/images/8/88/Captain_Jack_Sparrow.png  (352x352, File:Captain Jack Sparrow.png)
+10000194.png  https://dreamlightvalleywiki.com/images/5/5c/Milo.png  (352x352, File:Milo.png)
+10000199.png  https://dreamlightvalleywiki.com/images/2/24/Megara.png  (352x352, File:Megara.png)
+10000200.png  https://dreamlightvalleywiki.com/images/0/00/Captain_Hook.png  (352x352, File:Captain Hook.png)
+10000203.png  https://dreamlightvalleywiki.com/images/2/2d/Wendy.png  (352x352, File:Wendy.png)
+10000217.png  https://dreamlightvalleywiki.com/images/f/f4/Lilo.png  (352x352, File:Lilo.png)

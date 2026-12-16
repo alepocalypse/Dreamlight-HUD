@@ -9,10 +9,13 @@ PACKS = {
     "expansion1": {"name": "Expansion 1: A Rift in Time", "wiki_url": WIKI + "Eternity_Isle", "save_id": "Expansion01"},
     "expansion2": {"name": "Expansion 2: The Storybook Vale", "wiki_url": WIKI + "Storybook_Vale", "save_id": None},
     "expansion3": {"name": "Expansion 3: Wishblossom Ranch", "wiki_url": WIKI + "Wishblossom_Mountains", "save_id": None},
+    "expansion4": {"name": "Expansion 4: The Keepsake Sea", "wiki_url": WIKI + "Keepsake_Sea", "save_id": None},
     "adventure1": {"name": "Adventure Pack 1: Honeyglow Woods", "wiki_url": WIKI + "Honeyglow_Woods", "save_id": None},
 }
 
 VILLAGER_PACK = {
+    10000001: "expansion4", 10000194: "expansion4", 10000199: "expansion4",  # Jack Sparrow, Milo, Megara
+    10000200: "expansion4", 10000203: "expansion4",  # Captain Hook, Wendy
     10000027: "expansion1", 10000038: "expansion1", 10000043: "expansion1", 10000103: "expansion1",  # Rapunzel, EVE, Gaston, Jafar
     10000114: "expansion1",                                                                          # Oswald
     10000059: "expansion2", 10000117: "expansion2", 10000119: "expansion2", 10000127: "expansion2",  # Flynn, Merida, Hades, Maleficent

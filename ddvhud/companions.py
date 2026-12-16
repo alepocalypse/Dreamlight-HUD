@@ -13,7 +13,7 @@ Sources:
 - Names are the game's own English display names, copied from the localisation zip
   Localization/LocDB_en-US.zip (game's StreamingAssets folder), member Companion.locbin: key =
   internal name + "_DisplayName" (a Critter's name comes from its own key, e.g.
-  Urban!CritterUrban02 = "Red Squirrel"). All 362 records had a key; where one is missing the
+  Urban!CritterUrban02 = "Red Squirrel"). All records had a key; where one is missing the
   old tidied internal name is kept as the fallback.
 Refresh after a game update: `python3 tools/gen_names.py companions` (read-only) prints
 id, internal name and English name; copy the names into the tables below. For new records also run
@@ -239,18 +239,43 @@ COMPANIONS = {
     120000245: ('Shiba Inu', 'Dog', 'Wood pick-up'),
     120000246: ('Pink Crochet Pig', 'Pig', 'Foraging'),
     120000247: ('Scottish Fold Cat', 'Cat', 'Flower pick-up'),
-    120000248: ("Akela's Cub", 'Dog', 'Wood pick-up'),
+    120000248: ("Wolf Cub", 'Dog', 'Wood pick-up'),
     120000249: ('Pirate Crocodile', 'Crocodile', 'Fishing'),
     120000251: ('Zero', 'Nightmare', 'Fishing'),
     120000252: ('Scholarly Fox', 'Fox', 'Fishing'),
-    120000253: ('Lieutenant Monkey', 'Monkey', 'Time-bending'),
+    120000253: ('Lieutenant Monkey', 'Monkey', 'Foraging'),
     120000256: ('Botanical Pegasus', 'Baby Pegasus', 'Snippet catching'),
     120000257: ('Bee a Good Witch', 'Bee', 'Flower pick-up'),
     120000258: ('Bee an Evil Witch', 'Bee', 'Flower pick-up'),
-    120000259: ('Baby Lynx', 'Cat', 'unknown'),
+    120000259: ('Baby Lynx', 'Cat', 'Flower pick-up'),
     120000260: ('Red Riding Hood Wolf', 'Dog', 'Wood pick-up'),
     120000261: ('Baby Bat', 'Bat', 'Gardening'),
     120000263: ('Honey Bunny', 'Rabbit', 'Gardening'),
+    120000210: ('Shade Toucan', 'Toucan', 'Flower pick-up'),
+    120000211: ('Sun Toucan', 'Toucan', 'Flower pick-up'),
+    120000212: ('Cloud Toucan', 'Toucan', 'Flower pick-up'),
+    120000213: ('Jungle Toucan', 'Toucan', 'Flower pick-up'),
+    120000222: ('Salted Licorice Meringuin', 'Meringuin', 'Foraging'),
+    120000223: ('Raspberry Sherbet Meringuin', 'Meringuin', 'Foraging'),
+    120000224: ('Cherry Soda Meringuin', 'Meringuin', 'Foraging'),
+    120000225: ('Frosted Blueberry Meringuin', 'Meringuin', 'Foraging'),
+    120000229: ('Sea Toucan', 'Toucan', 'Flower pick-up'),
+    120000264: ('Rose Quartz Axolotl', 'Axolotl', 'Fishing'),
+    120000265: ('Tourmaline Axolotl', 'Axolotl', 'Fishing'),
+    120000266: ('Amethyst Axolotl', 'Axolotl', 'Fishing'),
+    120000267: ('Aquamarine Axolotl', 'Axolotl', 'Fishing'),
+    120000268: ('Festive Bells Baby Dragon', 'Baby Dragon', 'Mining'),
+    120000269: ('Orange Cream Meringuin', 'Meringuin', 'Foraging'),
+    120000270: ('Tremendous Turkey', 'Turkey', 'Gardening'),
+    120000272: ('Festive Mini Reindeer', 'Reindeer', 'Digging'),
+    120000273: ("New Year's Masquerade Kitten", 'Cat', 'unknown'),
+    120000274: ('Polar Bear Cub', 'Bear', 'Fishing'),
+    120000275: ('Samoyed', 'Dog', 'unknown'),
+    120000276: ('Holiday Penguin', 'Penguin', 'unknown'),
+    120000277: ('Scratch', 'LiloStitch', 'Mining'),
+    120000278: ('White Baby Panther', 'Cat', 'unknown'),
+    120000279: ('Onyx Axolotl', 'Axolotl', 'Fishing'),
+    120000283: ('Baby Goat', 'Goat', 'unknown'),
 }
 
 CRITTERS = {
@@ -364,4 +389,19 @@ CRITTERS = {
     120100130: ('{DoNotTranslate}FF Parks Cobra01', None, None),
     120100131: ('{DoNotTranslate}FF Parks Squirrel01', None, None),
     120100132: ('{DoNotTranslate}FF Parks Jester Monkey', None, None),
+    120100112: ('Shade Toucan', 120000210, 1),
+    120100114: ('Sun Toucan', 120000211, 1),
+    120100116: ('Cloud Toucan', 120000212, 1),
+    120100117: ('Jungle Toucan', 120000213, 1),
+    120100118: ('Salted Licorice Meringuin', 120000222, 2),
+    120100119: ('Raspberry Sherbet Meringuin', 120000223, 2),
+    120100120: ('Cherry Soda Meringuin', 120000224, 2),
+    120100121: ('Frosted Blueberry Meringuin', 120000225, 2),
+    120100122: ('Sea Toucan', 120000229, 1),
+    120100133: ('Rose Quartz Axolotl', 120000264, 3),
+    120100134: ('Tourmaline Axolotl', 120000265, 3),
+    120100135: ('Amethyst Axolotl', 120000266, 3),
+    120100136: ('Aquamarine Axolotl', 120000267, 3),
+    120100137: ('Orange Cream Meringuin', 120000269, 2),
+    120100139: ('Onyx Axolotl', 120000279, 3),
 }

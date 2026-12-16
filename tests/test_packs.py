@@ -59,6 +59,13 @@ class NotInVillageByPack(unittest.TestCase):
         s = report([(RALPH, "InVillage"), JAFAR, MERIDA, FLYNN, CRUELLA], self.OWNED)["summary"]
         self.assertEqual(s["in_owned_packs"], 2)    # Ralph and Jafar; Storybook and Wishblossom are not owned
 
+    def test_keepsake_sea_villagers_require_the_pack_but_lilo_is_base_game(self):
+        r = report([10000217, 10000001, 10000194, 10000199, 10000200, 10000203], self.OWNED)
+        self.assertEqual(names(r["not_in_village"]), {"Lilo"})
+        [group] = r["requires_dlc"]
+        self.assertEqual(group["pack"], "Expansion 4: The Keepsake Sea")
+        self.assertEqual(r["summary"]["in_owned_packs"], 1)
+
     def test_no_pack_means_nothing_requires_dlc(self):
         r = report([RALPH, JAFAR], self.OWNED)
         self.assertEqual(r["requires_dlc"], [])

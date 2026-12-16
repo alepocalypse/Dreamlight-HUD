@@ -328,7 +328,7 @@ SPAWNS = {
     31700001: ('Digging', ('Glade of Trust', 'Sunlit Plateau', 'Forgotten Lands', 'Pixie Acres')),  # Clay
     31700002: ('Foraging', ('Forgotten Lands',)),  # Dark Wood
     31700003: ('Foraging', ('Sunlit Plateau', 'Frosted Heights', 'Forgotten Lands', 'Wishing Alps')),  # Dry Wood
-    31700008: ('Digging', ('Forest of Valor', 'Glade of Trust', 'Sunlit Plateau', 'Frosted Heights', 'Pixie Acres')),  # Hardwood
+    31700008: ('Digging', ('Forest of Valor', 'Glade of Trust', 'Sunlit Plateau', 'Frosted Heights', 'Pixie Acres', 'Honeyglow Woods')),  # Hardwood
     31700010: ('Mining', ('Forest of Valor', 'Glade of Trust', 'Sunlit Plateau', 'Frosted Heights', 'Forgotten Lands', 'Vitalys Mine', 'The Bind', 'Everafter')),  # Iron Ore
     31700011: ('Digging', ('Dazzle Beach', 'Forest of Valor', 'Sunlit Plateau', 'Forgotten Lands', 'Wishing Alps')),  # Pebbles
     31700012: ('Digging', ('Dazzle Beach', 'Glittering Dunes', 'Glamour Gulch')),  # Sand
@@ -384,6 +384,57 @@ SPAWNS = {
     31700176: ('Foraging', ('Honeyglow Woods',)),  # Oak Leaves
     31700177: ('Mining', ('Honeyglow Woods',)),  # Soft Limestone
     31700178: ('Fishing', ('Honeyglow Woods',)),  # Driftwood
+    30200232: ('Foraging', ('Shipwreck Shores',)),
+    30200233: ('Foraging', ('Shipwreck Shores',)),
+    30200234: ('Gardening', ('Shipwreck Shores',)),
+    30200235: ('Gardening', ('Shipwreck Shores',)),
+    30200237: ('Foraging', ('Candy Cove',)),
+    30200238: ('Gardening', ('Candy Cove',)),
+    30200239: ('Foraging', ('Candy Cove',)),
+    30200240: ('Gardening', ('Candy Cove',)),
+    30200248: ('Gardening', ('Kingdom of Oublié',)),
+    30200249: ('Foraging', ('Kingdom of Oublié',)),
+    30200250: ('Gardening', ('Kingdom of Oublié',)),
+    30200251: ('Foraging', ('Kingdom of Oublié',)),
+    30800190: ('Foraging', ('Shipwreck Shores',)),
+    30800191: ('Foraging', ('Shipwreck Shores',)),
+    30800192: ('Foraging', ('Shipwreck Shores',)),
+    30800193: ('Foraging', ('Shipwreck Shores',)),
+    30800200: ('Foraging', ('Candy Cove',)),
+    30800201: ('Foraging', ('Candy Cove',)),
+    30800202: ('Foraging', ('Candy Cove',)),
+    30800203: ('Foraging', ('Candy Cove',)),
+    30800206: ('Foraging', ('Kingdom of Oublié',)),
+    30800207: ('Foraging', ('Kingdom of Oublié',)),
+    30800208: ('Foraging', ('Kingdom of Oublié',)),
+    30800209: ('Foraging', ('Kingdom of Oublié',)),
+    31000117: ('Fishing', ('Shipwreck Shores',)),
+    31000118: ('Fishing', ('Shipwreck Shores',)),
+    31000132: ('Fishing', ('Candy Cove',)),
+    31000133: ('Fishing', ('Candy Cove',)),
+    31000135: ('Fishing', ('Kingdom of Oublié',)),
+    31000136: ('Fishing', ('Kingdom of Oublié',)),
+    31100295: ('Foraging', ('Shipwreck Shores', 'Candy Cove', 'Kingdom of Oublié')),
+    31600083: ('Mining', ('Shipwreck Shores',)),
+    31600084: ('Mining', ('Shipwreck Shores',)),
+    31600085: ('Mining', ('Candy Cove',)),
+    31600086: ('Mining', ('Candy Cove',)),
+    31600087: ('Mining', ('Kingdom of Oublié',)),
+    31600088: ('Mining', ('Kingdom of Oublié',)),
+    31700179: ('Fishing', ('Shipwreck Shores',)),
+    31700180: ('Fishing', ('Shipwreck Shores',)),
+    31700181: ('Mining', ('Shipwreck Shores',)),
+    31700182: ('Digging', ('Shipwreck Shores',)),
+    31700184: ('Foraging', ('Shipwreck Shores', 'Candy Cove', 'Kingdom of Oublié')),
+    31700185: ('Foraging', ('Shipwreck Shores', 'Candy Cove', 'Kingdom of Oublié')),
+    31700191: ('Mining', ('Candy Cove',)),
+    31700192: ('Digging', ('Candy Cove',)),
+    31700193: ('Fishing', ('Candy Cove',)),
+    31700194: ('Fishing', ('Candy Cove',)),
+    31700197: ('Fishing', ('Kingdom of Oublié',)),
+    31700198: ('Fishing', ('Kingdom of Oublié',)),
+    31700199: ('Mining', ('Kingdom of Oublié',)),
+    31700200: ('Digging', ('Kingdom of Oublié',)),
 }
 
 # Expansion areas, for the group label (the sub-biomes are listed with their biome). A zone in no group

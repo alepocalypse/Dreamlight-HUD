@@ -6,8 +6,9 @@ from ddvhud.villagers import VILLAGERS
 
 NOW = datetime(2026, 10, 19, 12, 0, tzinfo=timezone.utc)
 
-# Wiki roster, 2026-10-19: 73 Villagers plus The Forgotten
+# Wiki roster, 2026-12-16: 79 Villagers plus The Forgotten
 WIKI_ROSTER = {
+    "Lilo", "Captain Jack Sparrow", "Milo", "Megara", "Wendy", "Captain Hook",
     "Aladdin", "Jasmine", "Alice", "Cheshire Cat", "Belle", "Cogsworth", "The Beast", "Lumiere",
     "Cinderella", "The Fairy Godmother", "The Forgotten", "Mirabel", "Anna", "Elsa", "Kristoff",
     "Olaf", "Hercules", "Phil", "Joy", "Sadness", "Lady", "Tramp", "Stitch", "Daisy", "Donald Duck",

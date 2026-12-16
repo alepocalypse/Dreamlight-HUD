@@ -96,6 +96,13 @@ class World:
         grids = (world.get("GridCollection") or {}).get("Grids") or {}
         if isinstance(grids, dict):
             grids = grids.values()
+        self.mission_states = {}
+        for group in _dict(world.get("MissionSlots")).values():
+            slots = _dict(group).get("Slots")
+            for slot in slots if isinstance(slots, list) else []:
+                mission = _dict(slot).get("MissionId")
+                if isinstance(mission, int) and mission:
+                    self.mission_states[mission] = _str(slot.get("State")).removeprefix("MissionSlotState_")
         self._loose = {}
         boats = []  # (grid id, state) until the areas are known
         for grid in grids:
@@ -381,5 +388,8 @@ class SaveView:
         self.star_paths = _star_paths(profile)
         self.duty_slots = _duty_slots(profile)
         self.achievements = _achievements(profile)
+        festivals = _dict(_dict(profile.get("FloatingFestival")).get("Events"))
+        mask = _dict(festivals.get("WinterFloatingFestival2026")).get("CompletedPuzzleMask")
+        self.winter_mask = mask if type(mask) is int and mask >= 0 else None
         self.daily_reset = profile.get("LastDailyReset")
         self.owned_pack_ids = _owned_pack_ids(profile)

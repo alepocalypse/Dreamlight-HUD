@@ -63,6 +63,22 @@ class DemoReport(unittest.TestCase):
 @unittest.skipUnless(os.path.exists(pwpage.VENV_PYTHON) and importlib.util.find_spec("playwright"),
                      "needs the project venv with Playwright (run with .venv/bin/python)")
 class BrowserRun(unittest.TestCase):
+    def test_festival_can_be_hidden_without_any_other_active_lists(self):
+        from datetime import datetime, timezone
+        from ddvhud.festival import winter_festival
+        report = screenshot.demo_report()
+        report.update(event_duties=[], plan=[], winter_festival=winter_festival(
+            1, datetime(2026, 12, 16, tzinfo=timezone.utc)))
+        with pwpage.app_page(width=800, scheme="dark", report=report) as (page, errors):
+            self.assertIn("1/12 solved", page.inner_text("#festival"))
+            self.assertEqual(page.locator("#festival .locked").count(), 3)
+            toggle = page.get_by_label("Winter Floating Festival")
+            toggle.uncheck()
+            self.assertFalse(page.locator("#festival").is_visible())
+            toggle.check()
+            self.assertTrue(page.locator("#festival").is_visible())
+            self.assertEqual(errors, [])
+
     def test_demo_renders_footer_without_errors(self):
         with pwpage.app_page(width=800, demo=True) as (page, errors):
             self.assertIn("Decode OK", page.inner_text("#meta"))
