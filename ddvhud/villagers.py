@@ -82,6 +82,12 @@ VILLAGERS = {
     10000186: "Phil",
     10000187: "Hercules",
     10000212: "Oogie Boogie",
+    10000001: 'Captain Jack Sparrow',
+    10000194: 'Milo',
+    10000199: 'Megara',
+    10000200: 'Captain Hook',
+    10000203: 'Wendy',
+    10000217: 'Lilo',
 }
 
 PROFESSIONS = {

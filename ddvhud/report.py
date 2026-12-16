@@ -3,6 +3,7 @@ import math
 
 from . import catalog, duty_mode, duty_plan, duty_requirements, duty_text, event_duties, shared_actions, slot_duties, stock_zones
 from .companions import COMPANIONS, JOBS  # COMPANIONS: tests patch the table in place through this name
+from .festival import winter_festival
 from .fragments import FRAGMENTS
 from .ingredients import CATEGORIES
 from .recipes import RECIPES
@@ -374,7 +375,7 @@ def _event_duties(save, now):
             if hint(d["position"] - 1):
                 duty["hint"] = hint(d["position"] - 1)
             req = duty_requirements.classify(shown_text, d["filter"])
-            if zoned and slot_duties.names_a_zone(shown_text):
+            if zoned and slot_duties.names_a_zone(shown_text) and not (req.place and req.place in shown_text):
                 req = duty_requirements.Requirement(duty_requirements.UNKNOWN)
             if not duty["done"]:
                 entry = {"path": title, "text": shown_text, "current": d["current"],
@@ -423,6 +424,9 @@ def _event_duties(save, now):
 
     paths = []
     for sp in save.star_paths:
+        days_left = _days_left(sp["end_date"], now)
+        if days_left == 0:
+            continue
         sid = sp["id"]
         title = duty_text.title(sid)
         median = duty_text.median_reward(sid)
@@ -434,7 +438,7 @@ def _event_duties(save, now):
                   for w, duties in enumerate(sp["weekly"], 1)]
         paths.append({"id": sid, "title": title, "currency": duty_text.currency_name(sid),
                       "tokens": sp["tokens"], "ends": sp["end_date"],
-                      "days_left": _days_left(sp["end_date"], now),
+                      "days_left": days_left,
                       "duties": main,
                       "weekly": [w for w in weekly if w["duties"]]})
     for dset in save.duty_slots:   # the rotating Dreamlight Duties (Valley) and Mist Duties (Eternity Isle): listed like a Star Path
@@ -446,7 +450,7 @@ def _event_duties(save, now):
         paths.append({"id": "DutySlots" + dset["key"], "title": title, "currency": "", "tokens": None, "ends": None,
                       "days_left": None,
                       "duties": shown(dset["duties"], text, title, None, zoned=True, reward=reward), "weekly": []})
-    for ev in event_duties.event_lists(save.achievements, now):   # a seasonal Event on now: listed like a Star Path
+    for ev in event_duties.event_lists(save.achievements, now, save.world):   # a seasonal Event on now: listed like a Star Path
         rows = ev["duties"]
         duties = [{"position": i, "state": "Completed" if r["done"] else "OnGoing", "current": r["current"],
                    "target": r["target"], "filter": {}} for i, r in enumerate(rows, 1)]
@@ -456,6 +460,8 @@ def _event_duties(save, now):
                                       reward=lambda i, rows=rows: rows[i]["reward"], per_unit=0,
                                       hint=lambda i, rows=rows: rows[i]["hint"]),
                       "weekly": []})
+        if ev.get("notes"):
+            paths[-1]["notes"] = ev["notes"]
     shared = shared_actions.do_together(open_duties)
     return paths, shared, duty_plan.duty_plan(all_open, shared), duty_mode.duty_actions(all_open, shared)
 
@@ -490,6 +496,7 @@ def build_report(profile, now):
         "not_in_village": roster.not_in_village,
         "requires_dlc": roster.requires_dlc,
         "companions": _companions(save),
+        "winter_festival": winter_festival(save.winter_mask, now),
         "event_duties": event_duties,
         "shared": shared,
         "plan": plan,

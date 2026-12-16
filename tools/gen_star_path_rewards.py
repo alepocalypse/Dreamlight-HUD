@@ -20,6 +20,7 @@ API = "https://dreamlightvalleywiki.com/api.php"
 PAGES = {   # Star Path id (as the save names it) -> its wiki page title, kept by hand. Current Star Paths only:
     # pages of past ones list their rows in another order than the game (dozens of mismatch warnings each).
     "HauntingElegance2026": "Haunting Elegance Star Path",
+    "HolidayVacay2026": "Holiday Vacay Star Path",
     "Seafaring2026": "Seafaring Star Path",
 }
 LIKE = 0.5   # difflib ratio below which a wiki row's text does not resemble the game's

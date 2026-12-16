@@ -60,7 +60,8 @@ def text_of(d, field, loc):
 def event_duties(folder, loc):
     data = open(os.path.join(folder, "itemlist", "DutyAch.json"), "rb").read()
     out = {}
-    for i, d in records(data, 2110100000, 2111000000):
+    # The 21102xxxxx family stores localization keys in field 13, not milestones.
+    for i, d in records(data, 2110100000, 2110200000):
         milestones = [dict(gen_stock.fields(m)) for m in d.get(13, [])]
         if not milestones or any(m.get(2, 0) in CURRENCY or not m.get(1) for m in milestones):
             continue
@@ -68,7 +69,9 @@ def event_duties(folder, loc):
         key = KEY.match(name)
         if not key:
             continue
-        out[i] = (key.group(1), text_of(d, 7, loc), text_of(d, 8, loc), [(m[1], m[2]) for m in milestones])
+        # The fish record repeats the snowman note despite filtering on five festive fish.
+        hint = "Catch all 5 different festive fish." if name == "Christmas_FestiveFish" else text_of(d, 8, loc)
+        out[i] = (key.group(1), text_of(d, 7, loc), hint, [(m[1], m[2]) for m in milestones])
     return out
 
 

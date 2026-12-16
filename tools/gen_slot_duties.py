@@ -5,7 +5,7 @@ name, text key) whose English text is that key's entry in DutyAch.locbin, a temp
 sometimes {ItemName} (LocDB_en-US.zip, read in memory, parsed as tools/gen_duties.py does).
 The DutyAch record's field 13 lists its rewards, each a field-2 entry {1: currency id, 2: amount}; only the
 rotating duties have them (the achievements sharing the file do not). Which currency a village's set pays is field
-15 of that village's Scene.json record ('Village!...'). Currency names are each Currency.json record's
+16 of that village's Scene.json record ('Village!...'). Currency names are each Currency.json record's
 'Currency.<name>_DisplayName' entry in Currency.locbin.
 Usage: python3 tools/gen_slot_duties.py [StreamingAssets dir] > ddvhud/slot_text.py
 """
@@ -33,8 +33,8 @@ def currency_names(folder, loc):
 
 def village_currencies(folder, names):
     scenes = open(os.path.join(folder, "itemlist", "Scene.json"), "rb").read()
-    return {i: names[d[15]] for i, d in gen_stock.records(scenes, 1540000000, 1541000000)
-            if d[2].startswith(b"Village!") and d.get(15) in names}
+    return {i: names[d[16]] for i, d in gen_stock.records(scenes, 1540000000, 1541000000)
+            if d[2].startswith(b"Village!") and d.get(16) in names}
 
 
 def rewards(d, names):
@@ -53,7 +53,8 @@ def main(folder):
     names = currency_names(folder, loc)
     items = open(os.path.join(folder, "itemlist", "DutyAch.json"), "rb").read()
     rows, paid = {}, {}
-    for i, d in gen_stock.records(items, 2110000000, 2111000000):
+    # Starting at 2110200000, field 13 can be a localization key instead of a reward.
+    for i, d in gen_stock.records(items, 2110000000, 2110200000):
         if rewards(d, names):
             paid.setdefault(i, rewards(d, names))
         # the record names its own text key (field 7, 'DutyAch.<key>'); it is not always '<name>_Description'

@@ -15,9 +15,13 @@ is full, and Time-bending shows which areas still have nodes.
 
 ![Jobs and To-do](docs/screenshots/jobs-and-todo.png)
 
-**Event duties.** Star Path, Dreamlight/Mist and seasonal event duties (the Trick-or-Treat Event, while it
-runs) in one task list. Duties that one action can advance together are grouped into a single card, and the
+**Event duties.** Active Star Paths, Dreamlight/Mist and seasonal event duties share one task list.
+Duties that one action can advance together are grouped into a single card, and the
 list is ordered so you can work top to bottom. Use the checkboxes to hide a list you are not playing.
+
+During Gift of Giving, the HUD also shows saved festive quests and the locations of hidden packages
+currently in the Valley. The Winter Floating Festival has its own puzzle checklist on the main page,
+with rewards, unlock dates and a countdown.
 
 ![Event duties](docs/screenshots/event-duties.png)
 

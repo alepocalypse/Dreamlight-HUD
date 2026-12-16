@@ -396,5 +396,22 @@ class GenericRank(unittest.TestCase):
         self.assertEqual(r("Cook", "Tuna Burger", "Cook 10 Tuna Burgers.", {"kind": "Meal", "item": 30300186}), 2)
 
 
+class HolidayVacay(unittest.TestCase):
+    def test_ingredients_do_not_imply_a_star_rating_or_specific_recipe(self):
+        text = "Cook with Pumpkin or Corn."
+        data = {"kind": "Meal", "ingredient_tags": [30200062, 30200011]}
+        cook = classify(text, data)
+        self.assertTrue(classify("Cook a meal.", {"kind": "Meal"}).covers(cook))
+        platter = classify("Cook a Seafood Platter.", {"kind": "Meal", "item": 30300127})
+        self.assertFalse(cook.covers(platter))
+        self.assertFalse(platter.covers(cook))
+        self.assertEqual(classify(text, dict(data, min_meal_stars=3)).action, "unknown")
+
+    def test_spend_time_requires_the_same_character(self):
+        merlin = classify("Hang out with Merlin.", {"type": "Character", "item": 10000035})
+        self.assertEqual(merlin, classify("Spend time with Merlin.", {"type": "Character", "item": 10000035}))
+        self.assertFalse(merlin.covers(classify("Spend time with Donald.", {"type": "Character", "item": 10000011})))
+
+
 if __name__ == "__main__":
     unittest.main()

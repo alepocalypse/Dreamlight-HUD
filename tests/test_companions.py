@@ -7,7 +7,7 @@ from ddvhud.report import build_report
 NOW = datetime(2026, 10, 19, 12, 0, tzinfo=timezone.utc)
 SQUIRREL_01, SQUIRREL_02, SQUIRREL_03 = 120000001, 120000005, 120000006   # Foraging
 RABBIT_03, CELESTIAL_TURTLE, ROYAL_FOX = 120000014, 120000043, 120000044  # Gardening, Fishing, Fishing
-FESTIVE_FOX, PUA, HEIHEI = 120000048, 120000000, 120000259                # Fishing, Foraging (per the player), no Job known (Baby Lynx)
+FESTIVE_FOX, PUA, SAMOYED = 120000048, 120000000, 120000275                # Fishing, Foraging (per the player), no Job known (Samoyed)
 SCARY_SQUIRREL = 120000051                                                # a Squirrel that mines, per its wiki page
 CRITTER_RABBIT_03, CRITTER_SQUIRREL_01, CRITTER_RAVEN_01 = 120100013, 120100001, 120100004
 CRITTER_RABBIT_01 = 120100000
@@ -112,8 +112,8 @@ class UnknownAndNoJob(unittest.TestCase):
         self.assertEqual(r["no_job"], [{"name": "Companion #129999999", "level": 2, "equipped": False}])
 
     def test_companion_with_no_known_job(self):
-        r = report([pet(HEIHEI, 2), pet(SQUIRREL_01, 1)], equipped=[HEIHEI])
-        self.assertEqual(r["no_job"], [{"name": "Baby Lynx", "level": 2, "equipped": True}])
+        r = report([pet(SAMOYED, 2), pet(SQUIRREL_01, 1)], equipped=[SAMOYED])
+        self.assertEqual(r["no_job"], [{"name": "Samoyed", "level": 2, "equipped": True}])
         self.assertEqual(sum(j["unlocked_count"] for j in r["jobs"]), 1)
 
     def test_pua_forages(self):

@@ -8,6 +8,7 @@ so it is never grouped with another duty. The filter is read first; the duty tex
 import re
 
 from .fav_foods import FAV_FOODS
+from .ingredients import INGREDIENTS
 from .items import item_name
 from .villagers import VILLAGERS
 
@@ -28,7 +29,7 @@ COLOUR_TAGS = {2000700000 + n: c for n, c in enumerate(
     ("Blue", "Green", "Red", "Pink", "White", "Black", "Yellow", "Orange", "Brown", "Purple", "Gray"))}
 
 IGNORED_TAGS = {2001200027}   # IsMineral: on every gem duty that names a colour, so it narrows nothing
-PLACES = {"Beach": "Dazzle Beach"}   # the filter's fish_location names -> the zone names the page uses
+PLACES = {"Beach": "Dazzle Beach", "Forest": "Forest of Valor"}   # the filter's fish_location names -> the zone names the page uses
 KNOWN_FIELDS = {"item", "item_list", "kind", "type", "tags", "fish_location"}   # filter fields the model reads
 UNKNOWN = "unknown"
 
@@ -72,6 +73,8 @@ class Requirement:
         reverse, since the item-to-place and listed-gem-to-colour links are not known."""
         if self.action == UNKNOWN or other.action != self.action:
             return False
+        if self.action == "harvest_crop" and self.target == "Vegetables" and other.items:
+            return all(INGREDIENTS.get(item_name(i), (None,))[0] == "Vegetables" for i in other.items)
         return (self.place in (None, other.place) and self.colour in (None, other.colour)
                 and self.target in (None, other.target)
                 and (self.items is None or (other.items is not None and set(other.items) <= set(self.items))))
@@ -89,10 +92,22 @@ def _names(verb, items):
 def classify(text, filter):
     if SELL.match(text):   # the verb is not in the filter (selling seafood carries a Crop filter)
         return Requirement("sell", "Sell items") if not filter else Requirement(UNKNOWN)
+    # Ingredient alternatives constrain the recipe inputs, never the finished meal IDs.
+    if (text == "Cook with Pumpkin or Corn." and filter.get("kind") == "Meal"
+            and set(filter) <= {"kind", "type", "ingredient_tags"}
+            and sorted(filter.get("ingredient_tags", [])) == [30200011, 30200062]):
+        return Requirement("cook", text.rstrip("."), target="Pumpkin or Corn")
     if set(filter) - KNOWN_FIELDS:   # e.g. a roughness or meal-star condition: narrower than we model
         return Requirement(UNKNOWN)
     kind = filter.get("kind")
     items = filter.get("item_list") or ([filter["item"]] if "item" in filter else [])
+    if (kind == "Crop" and not items and filter.get("tags") == [2001200014]
+            and not filter.get("fish_location") and re.fullmatch(r"Harvest [0-9]+ Vegetables", text)):
+        return Requirement("harvest_crop", "Harvest vegetables", target="Vegetables")
+    if (filter.get("type") == "Character" and filter.get("item") in VILLAGERS
+            and text.startswith(("Hang out with ", "Spend time with ")) and not filter.get("tags")):
+        who = VILLAGERS[filter["item"]]
+        return Requirement("hang_out", f"Hang out with {who}", target=who)
     if kind is None and items and all(i // 100000 == GEM_BLOCK for i in items):
         kind = "Mineral"
     if kind not in KINDS:
@@ -107,7 +122,9 @@ def classify(text, filter):
     action, verb, noun, plural = KINDS[kind]
     places = [PLACES.get(p) for p in filter.get("fish_location", [])]
     # a named item already says what is wanted, so a tag beside it (IsDreamlightValley, the origin) adds nothing
-    colours = [COLOUR_TAGS.get(t) for t in filter.get("tags", []) if t not in IGNORED_TAGS and (t in COLOUR_TAGS or not items)]
+    colours = [COLOUR_TAGS.get(t) for t in filter.get("tags", []) if t not in IGNORED_TAGS
+               and not (kind == "Fish" and t == 2001200009)  # IsFish
+               and (t in COLOUR_TAGS or not items)]
     if None in places or None in colours or len(places) + len(colours) + bool(items) > 1:
         return Requirement(UNKNOWN)
     if places:
@@ -141,7 +158,7 @@ def colour_family(text, req):
 def hang_out_family(text, filter):
     """('Hang outs', who) for a 'Hang out with ...' duty on a Character, else None. who is the Villager's name
     when the filter names one, else the text's own wording without its article ('long-bearded wizard')."""
-    m = re.match(r"Hang out with (.+?)\.?$", text)
+    m = re.match(r"(?:Hang out|Spend time) with (.+?)\.?$", text)
     if not m or filter.get("type") != "Character":
         return None
     who = VILLAGERS.get(filter["item"]) if "item" in filter else None

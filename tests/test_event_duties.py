@@ -36,6 +36,27 @@ def event_report(achievements, now=datetime(2026, 10, 26, 22, 0, tzinfo=timezone
 
 
 class SeasonalEvent(unittest.TestCase):
+    def test_gift_of_giving_window_and_duties(self):
+        achievements = [(i, 0, 0) for i in range(2110100137, 2110100142)] + [(2110100453, 0, 0)]
+        def lists(day, hour):
+            return event_report(achievements, datetime(2026, 12, day, hour, tzinfo=timezone.utc))["event_duties"]
+        self.assertEqual(lists(16, 13), [])
+        [event] = lists(16, 14)
+        self.assertEqual((event["title"], event["days_left"]), ("Gift of Giving", 15))
+        self.assertEqual([d["target"] for d in event["duties"]], [10, 1, 3, 5, 5, 1])
+        self.assertIn("festive fish", event["duties"][3]["hint"])
+        self.assertTrue(lists(31, 13))
+        self.assertEqual(lists(31, 14), [])
+
+    def test_happy_holidays_tracks_next_unclaimed_recipe(self):
+        now = datetime(2026, 12, 20, tzinfo=timezone.utc)
+        r = event_report([(2110100453, 1, 1)], now)
+        [duty] = r["event_duties"][0]["duties"]
+        self.assertEqual((duty["text"], duty["current"], duty["target"]), ("Happy Holidays!", 1, 2))
+        self.assertEqual(r["actions"][0]["duties"][0]["reward"]["currency"], "Christmas Town Conveyer Recipe")
+        self.assertEqual(event_report([(2110100453, 3, 3)], now)["event_duties"], [])
+
+
     def test_a_running_event_is_a_duty_list_after_the_star_paths_with_hints_and_days_left(self):
         r = event_report([(2110100132, 1, 0), (2110100133, 0, 0), (2110100136, 100, 100)])
         [ev] = r["event_duties"]
@@ -56,6 +77,39 @@ class SeasonalEvent(unittest.TestCase):
 
 
 class EventDuties(unittest.TestCase):
+    def test_go_fish_combines_only_with_a_verified_fishing_location(self):
+        fish = {"ActivityItemType": "ActivityItemType_Fish"}
+        path = {"TasksProgress": [task("OnGoing", 0, 5, dict(fish, Tags=[2001200009]))]}
+        area = {"AreaList": ["VillageAreaType_Forest"]}
+        data = dict(fish, FishLocation={"UseField": True, "VillageAreas": area})
+        slot = {"SlotId": 0, "DutyId": 2110000121, "State": "DutySlotState_OnGoing",
+                "StepData": {"TargetAmount": 3, "ItemFilter": {"Data": data}}}
+        profile = {"Player": {"BattlePassStates": {"Progress": {"HolidayVacay2026": path}},
+                              "DutySlots": {"1540000000": {"Slots": [slot]}}}}
+        [action] = build_report(profile, NOW)["actions"]
+        self.assertIn("Forest of Valor", action["label"])
+        area["AreaList"] = ["VillageAreaType_Beach"]
+        self.assertEqual(len(build_report(profile, NOW)["actions"]), 2)
+
+    def test_holiday_onions_advance_unrestricted_vegetables_until_complete(self):
+        onion = task("OnGoing", 3, 15, {"ActivityItemType": "ActivityItemType_Crop", "Item": 30200010})
+        path = {"WeeklyTasksProgress": [{}, {"TasksProgress": [task("NotStarted"), onion]}]}
+        def slot(duty, tags):
+            return {"SlotId": 0, "DutyId": duty, "State": "DutySlotState_OnGoing",
+                    "StepData": {"TargetAmount": 5, "curAmount": 2, "ItemFilter": {"Data": {
+                        "ActivityItemType": "ActivityItemType_Crop", "Tags": tags}}}}
+        profile = {"Player": {"BattlePassStates": {"Progress": {"HolidayVacay2026": path}},
+                              "DutySlots": {"1540000000": {"Slots": [slot(2110000035, [2001200014])]},
+                                            "1540000101": {"Slots": [slot(2110000176, [2001200014, 2001200029])]}}}}
+        first, second = build_report(profile, NOW)["actions"]
+        self.assertEqual((first["label"], second["size"]), ("Harvest Onion", "Single"))
+        self.assertEqual(first["duties"][0]["grows"], ["Forest of Valor"])
+        self.assertEqual([(d["current"], d["target"]) for d in first["duties"]], [(3, 15), (2, 5)])
+        self.assertEqual(first["value"], 300 + first["duties"][1]["reward"]["amount"])
+        onion["TaskState"] = "BattlePassTaskState_Completed"
+        self.assertEqual(build_report(profile, NOW)["shared"], [])
+
+
     def test_duty_text_is_looked_up_from_zero_based_position(self):
         tasks = [task("OnGoing", 1, 10)] + [task("NotStarted")] * 6 + [task("OnGoing", 2, 5)]
         [sp] = report({"Seafaring2026": {"TasksProgress": tasks}})
@@ -237,13 +291,22 @@ class EventDuties(unittest.TestCase):
                               "tokens": 42, "ends": "2026-12-01T00:00:00Z", "days_left": 43,
                               "duties": [], "weekly": []})
 
-    def test_days_left_rounds_a_part_day_up_and_stops_at_zero(self):
+    def test_days_left_rounds_a_part_day_up(self):
         def days(ends):
             return report({"Seafaring2026": {"EndDate": ends}})[0]["days_left"]
         self.assertEqual(days("2026-10-20T12:00:00Z"), 1)    # exactly one day
         self.assertEqual(days("2026-10-20T12:00:01Z"), 2)    # one second over
         self.assertEqual(days("2026-10-19T13:00:00Z"), 1)    # an hour left still counts as a day
-        self.assertEqual(days("2026-10-01T00:00:00Z"), 0)    # already ended
+        self.assertEqual(days("2026-10-19T12:00:01Z"), 1)
+
+    def test_expired_paths_stop_contributing_to_all_duty_views_at_the_end_instant(self):
+        active = full_report({"HauntingElegance2026": SCROOGE_BOTH["HauntingElegance2026"]})
+        for end in ("2026-10-19T12:00:00Z", "2026-10-19T11:59:59Z"):
+            progress = dict(SCROOGE_BOTH)
+            progress["Seafaring2026"] = dict(progress["Seafaring2026"], EndDate=end)
+            actual = full_report(progress)
+            for key in ("event_duties", "shared", "plan", "actions"):
+                self.assertEqual(actual[key], active[key], (end, key))
 
     def test_no_or_unreadable_end_date_has_no_days_left(self):
         self.assertIsNone(report({"Seafaring2026": {}})[0]["days_left"])
@@ -266,6 +329,40 @@ class EventDuties(unittest.TestCase):
     def test_no_star_paths_gives_an_empty_list(self):
         self.assertEqual(build_report({}, NOW)["event_duties"], [])
         self.assertEqual(report({}), [])
+
+
+class HolidayVacay(unittest.TestCase):
+    def test_december_16_open_duties(self):
+        path = {"EndDate": "2027-02-10T14:00:00Z",
+                "TasksProgress": [task("OnGoing", 0, n) for n in (5, 15, 5)] + [task("NotStarted")] * 92,
+                "WeeklyTasksProgress": [
+                    {"TasksProgress": [task("OnGoing" if w < 2 else "NotStarted")] * 3} for w in range(7)]}
+        profile = {"Player": {"BattlePassStates": {"Progress": {"HolidayVacay2026": path}}}}
+        result = build_report(profile, datetime(2026, 12, 16, 21, tzinfo=timezone.utc))
+        event, = result["event_duties"]
+        self.assertEqual(event["title"], "Holiday Vacay Star Path")
+        self.assertEqual(event["currency"], "Sand Dollar Token")
+        self.assertEqual([d["text"] for d in event["duties"]],
+                         ["Go fish!", "Hang out with Merlin.", "Find Gems with your Pickaxe."])
+        self.assertEqual([w["week"] for w in event["weekly"]], [1, 2])
+        self.assertEqual([d["text"] for w in event["weekly"] for d in w["duties"]],
+                         ["Cook with Pumpkin or Corn.", "Buy spicy seeds.", "Craft any Training Manual.",
+                          "Collect some sandy seafood.", "Harvest Onions.", "Cook a Seafood Platter."])
+        self.assertCountEqual([d["reward"]["amount"] for a in result["actions"] for d in a["duties"]],
+                              [15, 20, 15, 35, 40, 35, 25, 30, 55])
+
+    def test_final_positions_and_missing_weekly_reward(self):
+        from unittest.mock import patch
+        from ddvhud.duty_text import STAR_PATH_REWARDS, median_reward
+        sid = "HolidayVacay2026"
+        path = {"TasksProgress": [task("NotStarted")] * 94 + [task("OnGoing")],
+                "WeeklyTasksProgress": [{}] * 6 + [{"TasksProgress": [task("NotStarted")] * 2 + [task("OnGoing")]}]}
+        with patch.dict(STAR_PATH_REWARDS[sid], weeks=[]):
+            result = full_report({sid: path})
+            duties = {d["text"]: d for a in result["actions"] for d in a["duties"]}
+            self.assertEqual(duties["Earn 12,000 Star Coins."]["reward"]["amount"], 30)
+            self.assertNotIn("reward", duties["Buy Pumpkin Seeds."])
+            self.assertEqual(duties["Buy Pumpkin Seeds."]["value"], median_reward(sid) * 10)
 
 
 if __name__ == "__main__":

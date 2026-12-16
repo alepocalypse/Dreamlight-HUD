@@ -122,6 +122,12 @@ svg.picon *{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;st
 #events .tcard .req{padding-left:12px}   /* subtext sits two spaces in, like the zone under Any Nodes; titles and objectives do not */
 #dutyfilter{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem;margin-bottom:8px}
 #dutyfilter label{display:flex;align-items:center;gap:4px;cursor:pointer}
+#festival{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:12px 0}
+#festival ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 16px;margin:8px 0 0;padding:0;list-style:none}
+#festival li{display:block;font-size:.92rem;padding:0;border:0}
+#festival small{display:block;color:var(--muted);margin-left:20px}
+#festival .complete{color:var(--ok)}
+#festival .locked{color:var(--muted)}
 #pathinfo{color:var(--soft);font-size:.9rem;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 24px}
 #events .sub{color:var(--muted);font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
 #err{background:#6b1d1d;color:#fff;padding:10px;border-radius:8px;display:none;margin-bottom:12px}
@@ -210,9 +216,24 @@ function subhead(t){const d=document.createElement('div');d.className='sub';d.te
 // the choice is remembered in this browser. An entry left with one duty is shown as a single.
 let lastEvents=null;
 function disabledLists(){try{return new Set(JSON.parse(localStorage.getItem('ddv-duty-off')||'[]'));}catch(e){return new Set();}}
+function festivalCard(f){
+  const card=document.createElement('section');card.id='festival';
+  const heading=document.createElement('b'),done=f.puzzles.filter(p=>p.done).length;
+  heading.textContent=f.title+' · '+done+'/'+f.puzzles.length+' solved · '+f.days_left+(f.days_left===1?' day left':' days left');
+  const list=document.createElement('ol');
+  f.puzzles.forEach((p,i)=>{
+    const row=document.createElement('li');
+    row.className=p.done?'complete':p.opens?'locked':'';
+    row.textContent=(p.done?'✓ ':'○ ')+(i+1)+'. '+p.title+(p.opens?' · '+p.opens:'');
+    if(p.reward){const prize=document.createElement('small');prize.textContent=p.reward;row.append(prize);}
+    list.append(row);
+  });
+  card.append(heading,list);return card;
+}
 function renderEvents(){
   const r=lastEvents;if(!r)return;
   const off=disabledLists(),lists=(r.event_duties||[]).map(e=>e.title);
+  const festival=r.winter_festival;if(festival)lists.push(festival.title);
   const bar=document.createElement('div');bar.id='dutyfilter';
   lists.forEach(title=>{
     const l=document.createElement('label');const c=document.createElement('input');c.type='checkbox';c.checked=!off.has(title);
@@ -227,12 +248,13 @@ function renderEvents(){
     const bits=[];
     if(e.days_left!=null)bits.push(e.days_left===0?'ends today':e.days_left+(e.days_left===1?' day left':' days left'));
     if(e.tokens!=null)bits.push(e.tokens+' '+e.currency);
+    bits.push(...(e.notes||[]));
     d.append(' · '+bits.join(' · '));info.append(d);
   });
   const plan=(r.plan||[]).map(e=>({...e,duties:e.duties.filter(d=>!off.has(d.path))})).filter(e=>e.duties.length)
     .map(e=>e.duties.length===1&&e.tier!=='rows'?{...e,tier:'single'}:e);
   const g=document.createElement('div');g.className='grid';g.append(...plan.map(taskCard));
-  $('sharedlist').replaceChildren(bar,...(info.children.length?[info]:[]),...(plan.length?[subhead('Task list'),g]:[]));
+  $('sharedlist').replaceChildren(bar,...(info.children.length?[info]:[]),...(festival&&!off.has(festival.title)?[festivalCard(festival)]:[]),...(plan.length?[subhead('Task list'),g]:[]));
 }
 // One task-list entry (report "plan"), numbered in work order: the action, a tag for groups, then the duties it advances
 // (with their Star Path and the week for routine ones). A single is just its duty with n/target.
@@ -637,7 +659,7 @@ async function tick(){
     $('todocount').textContent=ntodo?'('+ntodo+')':'';
     $('todolist').replaceChildren(...todoCards(r));
     const ev=r.event_duties||[];
-    $('events').style.display=ev.length?'':'none';
+    $('events').style.display=ev.length||r.winter_festival?'':'none';
     lastEvents=r;renderEvents();
     renderComps(r.companions);
     $('nyvlist').replaceChildren(...nyvParts(r));

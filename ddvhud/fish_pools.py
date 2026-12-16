@@ -66,6 +66,12 @@ FISH_POOLS = {
     31000113: ('Gold',),  # Plush Fish
     31000114: ('Blue', 'White'),  # Sweet Jelly
     31000115: ('White',),  # Acorn Snail
+    31000117: ('Gold',),  # Mini-Kraken
+    31000118: ('White', 'None'),  # Anchovy
+    31000132: ('White', 'None'),  # Igloo Crab
+    31000133: ('Gold',),  # Jellyfish
+    31000135: ('White', 'None'),  # Unicorn Fish
+    31000136: ('Gold',),  # Mango Wrasse
     31700039: ('None',),  # Plastic Scrap
     31700078: ('None',),  # Scales
     31700128: ('None',),  # Posidonia
@@ -75,4 +81,10 @@ FISH_POOLS = {
     31700172: ('None',),  # Goose Feathers
     31700174: ('None', 'White'),  # Balloon Fish
     31700178: ('None',),  # Driftwood
+    31700179: ('Blue', 'White'),  # Sand Dollars
+    31700180: ('None',),  # Torn Net
+    31700193: ('None',),  # Bucket of Sweets
+    31700194: ('Blue', 'White'),  # Gummiberry Juice
+    31700197: ('Blue', 'White'),  # Mother of Pearl
+    31700198: ('None',),  # Pink Coral
 }
